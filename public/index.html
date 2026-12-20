@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telepatía ✦</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="container">
+    <!-- PANTALLA INICIO -->
+    <section id="view-home" class="card view active">
+      <h1 class="logo">Telepatía <span>✦</span></h1>
+      <p class="subtitle">Sincronizá tu mente con tus amigos</p>
+
+      <div class="profile-setup">
+        <label class="avatar-picker" for="avatarInput" title="Elegir foto">
+          <img id="avatarPreview" src="" alt="" hidden />
+          <span id="avatarPlaceholder">+ Foto</span>
+        </label>
+        <input type="file" id="avatarInput" accept="image/*" hidden />
+        <input type="text" id="playerName" placeholder="Tu nombre..." maxlength="18" />
+      </div>
+
+      <div class="actions">
+        <button id="btnCreate" class="btn btn-primary">Crear sala</button>
+        <div class="join-box">
+          <input type="text" id="roomCodeInput" placeholder="CÓDIGO" maxlength="5" />
+          <button id="btnJoin" class="btn btn-secondary">Unirse</button>
+        </div>
+      </div>
+      <p id="homeError" class="error-msg"></p>
+    </section>
+
+    <!-- PANTALLA SALA / LOBBY -->
+    <section id="view-lobby" class="card view">
+      <div class="lobby-header">
+        <div>
+          <span class="label">Código de sala</span>
+          <h2 id="displayRoomCode" class="room-code">-----</h2>
+        </div>
+        <div id="qrcode" class="qr-box"></div>
+      </div>
+
+      <div id="playersLobby" class="players-grid"></div>
+
+      <!-- Opciones del host -->
+      <div id="hostSettings" class="settings-box" hidden>
+        <h3>Opciones de sala</h3>
+        <div class="setting-row">
+          <label>Temática:</label>
+          <select id="topicMode">
+            <option value="random">Aleatoria</option>
+            <option value="custom">Personalizada</option>
+          </select>
+        </div>
+        <input type="text" id="customTopicInput" placeholder="Escribí la temática..." hidden />
+
+        <div class="setting-row">
+          <label>
+            <input type="checkbox" id="useTimer" checked />
+            Mostrar temporizador
+          </label>
+          <input type="number" id="timerSeconds" value="30" min="5" max="120" class="mini-input" /> s
+        </div>
+
+        <button id="btnStart" class="btn btn-primary full-width">Empezar partida</button>
+      </div>
+
+      <p id="guestWaitMsg" class="subtitle" hidden>Esperando a que el host inicie...</p>
+      <p id="lobbyError" class="error-msg"></p>
+    </section>
+
+    <!-- PANTALLA JUEGO -->
+    <section id="view-game" class="game-layout view">
+      <aside class="side-panel card">
+        <span class="label">Temática</span>
+        <h3 id="gameTopic" class="topic-badge">---</h3>
+
+        <div class="stat">
+          <span class="label">Turno</span>
+          <strong id="gameTurn">1</strong>
+        </div>
+
+        <div class="stat">
+          <span class="label">Tiempo total</span>
+          <strong id="totalTime">00:00</strong>
+        </div>
+
+        <div id="roundTimerBox" class="stat timer-stat">
+          <span class="label">Temporizador</span>
+          <strong id="roundTimer">30s</strong>
+        </div>
+      </aside>
+
+      <div class="card game-main">
+        <div id="gamePlayers" class="players-stage"></div>
+
+        <div id="inputArea" class="word-input-area">
+          <input type="text" id="wordInput" placeholder="Escribí tu palabra..." autocomplete="off" />
+          <button id="btnSubmitWord" class="btn btn-primary">Enviar</button>
+        </div>
+
+        <div id="waitingArea" class="waiting-msg" hidden>
+          Palabra enviada. Esperando al resto...
+        </div>
+
+        <div id="revealActions" class="reveal-actions" hidden>
+          <p id="resultText" class="result-banner"></p>
+          <div class="actions-row">
+            <button id="btnRetry" class="btn btn-primary">Volver a intentar</button>
+            <button id="btnBackLobby" class="btn btn-secondary">Salir al lobby</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
